@@ -57,3 +57,13 @@ See [the service contract](testagram-feed/API-CONTRACT.md) and [integration runb
 - [Locked end-to-end acceptance gates](https://github.com/Trendyzima/testagram-api/blob/main/docs/integration/locked-seven-repository-acceptance.md)
 - [Machine-readable service registry](https://github.com/Trendyzima/testagram-api/blob/main/contracts/registry/services.json)
 - [Algorithm OpenAPI contract](https://github.com/Trendyzima/testagram-api/blob/main/contracts/upstream/algorithm/openapi.yaml)
+
+## InstaBox sleep and recovery contract
+
+The cross-organ contract is [InstaBox wake/recovery v1](https://github.com/Trendyzima/testagram-api/blob/main/contracts/operations/instabox-wake-recovery-v1.json). The public API/CDN edge owns provider wake; the private ranker must never call InstaBox lifecycle APIs or hold machine credentials.
+
+- Keep the ranker stateless and private. `/healthz` reports process liveness; `/readyz` reports ranker readiness and must not be treated as proof that Backend is ready.
+- Ranking remains optional. If the ranker is unavailable during machine/application recovery, Backend uses its safe chronological fallback and does not block authentication/publishing or widen candidate visibility.
+- Requests remain bounded and authenticated with the dedicated service bearer, API version and stable request ID. Do not add a queue, durable product state or provider-wake loop to the ranker.
+- Backend remains responsible for retry/deadline policy, candidate authorization before ranking and the final visibility/authorization check after ranking. A ranker response never grants access.
+- Verify that a ranker outage during cold start degrades to the same safe chronological result and that recovery does not leak private candidate IDs or ranking credentials.
