@@ -5,11 +5,13 @@ on:
     branches: [main]
     paths:
       - "testagram-feed/**"
+      - "docs/testagram-backend-feed-contract.md"
       - ".github/workflows/testagram-feed-ci.yml"
   pull_request:
     branches: [main]
     paths:
       - "testagram-feed/**"
+      - "docs/testagram-backend-feed-contract.md"
       - ".github/workflows/testagram-feed-ci.yml"
   workflow_dispatch:
 
@@ -31,6 +33,9 @@ jobs:
     steps:
       - name: Check out source
         uses: actions/checkout@v5
+      - name: Verify feed contract documentation triggers CI
+        working-directory: .
+        run: python3 tests/test_feed_contract_workflow_paths.py
 
       - name: Set up Go
         uses: actions/setup-go@v6
