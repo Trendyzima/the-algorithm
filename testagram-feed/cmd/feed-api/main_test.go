@@ -32,8 +32,8 @@ func TestRankRequiresInternalBearerToken(t *testing.T) {
 func TestRankResponseDoesNotExposeCandidateFeaturesOrRemoteIdentity(t *testing.T) {
 	body := strings.Replace(validRequest,
 		`"visible":true,`,
-			`"visible":true,"sourceIdentity":"https://remote.example/users/private-actor","features":{"quality":0.9,"reportRisk":0.1},`,
-			1,
+		`"visible":true,"sourceIdentity":"https://remote.example/users/private-actor","features":{"quality":0.9,"reportRisk":0.1},`,
+		1,
 	)
 	response := sendRequest(newHandler(testToken), body, true)
 	if response.Code != http.StatusOK {
