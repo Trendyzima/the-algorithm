@@ -32,3 +32,7 @@ Backend owns candidate retrieval, user/session validation, blocks, mutes, privac
 - The service bearer is high-entropy, independently rotated, server-side only, and never bundled into Flutter/web or logged.
 
 The canonical product routes and OpenAPI are governed by `Trendyzima/testagram-api`; this repository owns ranking implementation and ranking-specific tests only.
+
+## Ranking response minimization
+
+The ranker response contains only Backend-owned candidate identifiers (`id`, `authorId`), a bounded score and allow-listed explanation reason codes. It must not echo candidate feature vectors, report-risk values, source identities, remote actor URIs or other internal ranking inputs. Backend remains responsible for fetching and authorizing the actual content before returning it to a viewer.

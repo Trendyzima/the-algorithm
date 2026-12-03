@@ -29,6 +29,28 @@ func TestRankRequiresInternalBearerToken(t *testing.T) {
 		t.Fatalf("expected 401, got %d", got)
 	}
 }
+func TestRankResponseDoesNotExposeCandidateFeaturesOrRemoteIdentity(t *testing.T) {
+	body := strings.Replace(validRequest,
+		`"visible":true,`,
+		`"visible":true,"sourceIdentity":"https://remote.example/users/private-actor","features":{"quality":0.9,"reportRisk":0.1},`,
+		1,
+	)
+	response := sendRequest(newHandler(testToken), body, true)
+	if response.Code != http.StatusOK {
+		t.Fatalf("expected 200, got %d: %s", response.Code, response.Body.String())
+	}
+	for _, forbidden := range []string{"sourceIdentity", "remote.example", "features", "reportRisk", "interestAffinity", "negativeFeedback"} {
+		if strings.Contains(response.Body.String(), forbidden) {
+			t.Errorf("ranker response leaked internal candidate field %q: %s", forbidden, response.Body.String())
+		}
+	}
+	for _, required := range []string{"post-1", "author-1", "score", "reasons"} {
+		if !strings.Contains(response.Body.String(), required) {
+			t.Errorf("ranker response omitted required result field %q: %s", required, response.Body.String())
+		}
+	}
+}
+
 func TestRankAcceptsValidRequestAndSetsSecurityHeaders(t *testing.T) {
 	response := sendRequest(newHandler(testToken), validRequest, true)
 	if response.Code != http.StatusOK {
