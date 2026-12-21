@@ -1,5 +1,12 @@
 # TESTAGRAM-ALGORITHM — bounded ranking logic and research
 
+## Purpose in the Testagram ecosystem
+
+The ranking research and deterministic evaluation component. It provides isolated experiments, candidate scoring research, reproducible ranking logic and offline quality evaluation to help improve relevance, diversity and feed quality.
+
+**Boundary:** It is not an independently deployed ranking service. Review the repository's AGPL-3.0 obligations before copying or linking code into Main; integration is research/offline evaluation until licensing review approves more.
+
+
 ## Testagram's current nine-repository architecture (owner-approved)
 
 This current contract supersedes older README references to six, seven or eight repositories and any conflicting historical deployment topology.
