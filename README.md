@@ -65,7 +65,7 @@ The broader repository also retains non-deployed research/reference source outsi
 5. Backend validates the response, rechecks current visibility and authorization, hydrates canonical records, and returns the feed to Flutter.
 6. If ranking is unavailable, Backend uses its safe chronological fallback without widening access.
 
-## Seven-repository integration
+## Historical seven-repository baseline (superseded by the nine-repository architecture)
 
 | Repository | Owns | Boundary with ranking |
 |---|---|---|
