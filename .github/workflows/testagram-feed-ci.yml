@@ -4,12 +4,16 @@ on:
   push:
     branches: [main]
     paths:
+      - "README.md"
+      - "tests/test_testagram_research_boundary.py"
       - "testagram-feed/**"
       - "docs/testagram-backend-feed-contract.md"
       - ".github/workflows/testagram-feed-ci.yml"
   pull_request:
     branches: [main]
     paths:
+      - "README.md"
+      - "tests/test_testagram_research_boundary.py"
       - "testagram-feed/**"
       - "docs/testagram-backend-feed-contract.md"
       - ".github/workflows/testagram-feed-ci.yml"
