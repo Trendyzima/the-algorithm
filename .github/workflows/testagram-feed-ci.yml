@@ -36,6 +36,9 @@ jobs:
       - name: Verify feed contract documentation triggers CI
         working-directory: .
         run: python3 tests/test_feed_contract_workflow_paths.py
+      - name: Enforce offline-only Testagram ranking boundary
+        working-directory: .
+        run: python3 -m unittest tests.test_testagram_research_boundary -v
 
       - name: Set up Go
         uses: actions/setup-go@v6
