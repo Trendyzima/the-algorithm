@@ -1,58 +1,85 @@
-# Testagram ranking research and offline evaluation
+# TESTAGRAM-ALGORITHM — bounded ranking logic and research
 
-> **Repository tag: `TESTAGRAM-ALGORITHM`** — research, deterministic ranking components and offline evaluation fixtures. This repository does not host a Testagram production ranking service.
+## Purpose in the Testagram ecosystem
 
-## Production ownership
+The ranking research and deterministic evaluation component. It provides isolated experiments, candidate scoring research, reproducible ranking logic and offline quality evaluation to help improve relevance, diversity and feed quality.
 
-- `Trendyzima/blogger-and-GitHub-` (Main) owns live candidate retrieval, member identity, authorization, visibility, moderation, feed ordering, pagination and production delivery.
-- Main may adopt reviewed deterministic ranking logic only after bounded CPU/memory, privacy, license and fallback review.
-- `Trendyzima/actions-rank` runs asynchronous quality evaluation through ephemeral GitHub-hosted Actions. It does not host a runtime or read private member histories.
-- `Trendyzima/testagram-api` owns versioned API contracts. Flutter consumes Main's public APIs and never calls this repository directly.
-- `Trendyzima/Testagram-backend-` is repository nine and a migration source for owner-reported legacy Instabox responsibilities; it is not the target ranking runtime.
-- `Trendyzima/Testagram-data-centre-` remains supporting/legacy pending reconciliation.
+**Boundary:** It is not an independently deployed ranking service. Review the repository's AGPL-3.0 obligations before copying or linking code into Main; integration is research/offline evaluation until licensing review approves more.
 
-## Runtime request flow
 
-1. Main retrieves and authorizes a bounded candidate set under current privacy, follow, block, mute and moderation policy.
-2. Main performs live ranking within its approved Cloudflare Worker resource envelope, or uses a safe chronological/relevance fallback.
-3. Main validates final visibility and authorization before returning results.
-4. Actions Rank evaluates synthetic or explicitly privacy-minimized fixtures asynchronously. Evaluation failure never blocks feeds, authentication, publishing or notifications.
+## Testagram's current nine-repository architecture (owner-approved)
 
-This repository must not be called as a required synchronous production hop. It must not hold service credentials, read product databases, own sessions, authorize candidates, hydrate product records, or return a ranking result that grants access.
+This current contract supersedes older README references to six, seven or eight repositories and any conflicting historical deployment topology.
 
-## Offline validation
+| Repository | Responsibility | Runtime boundary |
+|---|---|---|
+| blogger-and-GitHub- | Main webapp, sole production API, identity, authorization, D1 video catalogue, feeds, Blogger integration and releases | Sole product runtime |
+| testagram-flutter-client- | Android/mobile UX, device media selection, native playback and client state | Client only; consumes Main APIs |
+| testagram-api | Versioned API contracts, event schemas, OpenAPI, SDKs and compatibility rules | Contract authority; no runtime |
+| actions-rank | Cross-repository CI, bounded ingestion orchestration, resource-policy checks and offline ranking evaluation | GitHub Actions control plane |
+| federation | ActivityPub/WebFinger protocol primitives and serialization | Library; Main owns execution and identity |
+| cdn- | Media-origin compatibility, HTTP range, cache and playback conformance tests | Compatibility tooling; no canonical media store |
+| the-algorithm | Deterministic ranking logic, research and offline evaluation | No independent public ranking runtime |
+| communitynotes | Community context/notes methodology, scoring research and offline evaluation | Main owns notes and moderation state |
+| Testagram-backend- | Isolated temporary InstaBox video-discovery/validation worker and reusable ingestion logic | Optional bounded worker; not a second product backend |
 
-The `testagram-feed/` Go module and its container build are retained for deterministic offline research and regression evaluation only. GitHub Actions may build and test the container on ephemeral hosted runners; it must not publish or deploy a production service image.
+### Unified video ingestion and delivery
+
+The temporary InstaBox worker scans only public `blogspot.com` Atom feeds; custom-domain Blogger blogs remain supported through Main's normal synchronization path.
+
+1. Main is authoritative for member identity, Google/Blogger grants, connected blog IDs, ownership, public visibility, the durable D1 video catalogue, feed APIs and deployment.
+2. Actions Rank schedules or dispatches bounded jobs. The dedicated InstaBox worker in Testagram-backend- fetches Blogger post metadata and validates eligible video references; it does not own users, sessions, social records or the permanent catalogue.
+3. Worker results use a versioned Testagram API contract. Main independently revalidates the member/blog/post relationship, visibility, canonical source and idempotency before upserting metadata.
+4. Blogger remains the canonical binary host for public Blogger videos. D1 stores durable metadata and stable pagination keys, not video bytes. No temporary worker URL may enter a public feed.
+5. The webapp and Flutter consume Main's public video/feed APIs. CDN and Flutter tests verify byte-range playback, seeking, buffering and Blogger's native video.g player.
+6. Federation carries eligible public activity references without copying media. Ranking can reorder only Main-authorized candidate IDs. Community Notes adds separately attributed context and never silently edits source posts.
+7. When InstaBox is idle or unavailable, previously indexed feed entries remain available. New discovery waits for the next successful run. Playback still depends on the canonical Blogger source being reachable.
+
+### InstaBox resource and lifecycle policy
+
+- Run only a dedicated video-ingestion workload, not the retired general-purpose Go API/PostgreSQL/MinIO stack.
+- Wake only for real bounded jobs; no artificial keepalive probes or endless resume loops.
+- Enforce job deadlines, concurrency limits, download byte caps, CPU/memory limits, disk watermarks, per-job scratch directories, log rotation and cleanup on success, failure, timeout and restart.
+- Persist checkpoints and accepted metadata outside the worker before deleting scratch data. Never delete persistent databases, volumes or user media during cleanup.
+- Allow provider auto-pause after each bounded batch. The orchestration runs hourly so even the default 30-minute idle policy can suspend the machine between jobs; it never wakes an operator-stopped machine. Disposable-machine deletion is allowed only after proving no durable state is stored on that machine.
+- Keep secrets in approved GitHub Actions/Worker secret stores. Never put InstaBox credentials, Google grants or service tokens in client code, logs or committed files.
+- Existing authentication, member-owned Blogger ownership and canonical production domains remain unchanged.
+
+### Integration acceptance
+
+Prove duplicate-safe discovery; Main-side ownership and visibility enforcement; durable feed availability while InstaBox is stopped; stable pagination; transient-fetch recovery; cleanup after success and crash; resource-limit enforcement; Blogger-native playback and HTTP range behavior; and no authentication regression. A green repository build alone is not system acceptance.
+
+**This repository owns:** ranking research, deterministic scoring helpers, synthetic fixtures and offline evaluation. Main retrieves and authorizes candidates, applies product policy and performs final visibility checks. This repository must not become a separate public ranking service or database.
+
+**Video integration:** provide bounded, explainable ranking signals for already-authorized video candidate IDs only. Ranking may never invent IDs, authorize access, alter ownership, bypass blocks/mutes/moderation or change pagination authorization. On timeout or invalid output, Main falls back safely.
+
+---
+
+# Historical ranking artifacts — not a production service
+
+The `testagram-feed/` module, Dockerfile, API contract and old runbooks are retained as historical research and offline-validation material. They do **not** describe an active Testagram production service, a private network hop, a deployable ranking API, or a VPS workload.
+
+## Current Testagram boundary
+
+- Main (`Trendyzima/blogger-and-GitHub-`) owns live candidate retrieval, identity, authorization, feed execution, final visibility checks and safe fallback.
+- This repository contributes research, deterministic ranking experiments, synthetic fixtures and offline quality evaluation only.
+- Actions Rank runs repository CI and offline evaluation on ephemeral GitHub-hosted runners. It does not call a private ranker service or hold production credentials.
+- No production system calls `Testagram-backend-` or a standalone ranking container for ranking.
+- Main may independently implement reviewed ranking behavior only after an explicit AGPL-3.0 compatibility review. Do not copy, link, bundle or deploy this repository's code into Main before that review.
+- Ranking output never grants access, creates product records, changes ownership, overrides blocks/mutes/moderation, or widens visibility. Main must validate candidate IDs and reapply authorization.
+
+## Offline research checks
+
+The historical Go module can be built and tested locally for research and regression analysis. A successful container build is an offline artifact check, not evidence that a ranking service is deployed or part of the live request path.
 
 ```sh
 cd testagram-feed
 go test -race ./...
+go vet ./...
 ```
 
-The container build workflow is explicitly offline validation only. Do not deploy the image to a VPS, Docker host, InstaBox machine, Cloudflare Worker, or any other product runtime.
+Do not publish the container image, expose its port, configure private service credentials, or add a runtime dependency from Main or Flutter.
 
-## Resource and failure policy
+## Licensing boundary
 
-- Bound candidate batch size, request payloads, algorithm complexity, runtime duration and memory in every benchmark.
-- Prefer deterministic, reproducible fixtures; record benchmark inputs and version metadata without member identifiers or private post content.
-- No queue, persistent state, database, object storage, background daemon or machine-control API belongs here.
-- Ranking experiments must be feature-gated and must not change live ordering until Main owns the implementation and regression coverage.
-- If a ranking experiment is slow, unavailable or produces invalid IDs, Main's safe fallback remains authoritative.
-
-## Nine-repository ownership
-
-1. `Trendyzima/blogger-and-GitHub-` — Main production webapp, Cloudflare Worker/Pages/D1, identity, authorization, APIs, feeds, media lifecycle and release authority.
-2. `Trendyzima/testagram-flutter-client-` — Android client; consumes reviewed Main APIs.
-3. `Trendyzima/testagram-api` — OpenAPI, schemas, SDKs, route governance and compatibility.
-4. `Trendyzima/actions-rank` — GitHub Actions orchestration and offline evaluation.
-5. `Trendyzima/federation` — ActivityPub/WebFinger protocol primitives; Main owns production routes and state.
-6. `Trendyzima/cdn-` — Blogger-origin media compatibility fixtures; no storage origin or byte proxy.
-7. This repository — ranking research and deterministic offline evaluation.
-8. `Trendyzima/communitynotes` — community-note scoring research; Main owns records and authorization.
-9. `Trendyzima/Testagram-backend-` — legacy backend source and owner-reported current Instabox workload to inventory and migrate; not a target runtime.
-
-The nine repositories form one product; they are not nine independently deployed services.
-
-## Licensing
-
-This repository contains AGPL-3.0 material. Do not copy, link, adapt, or deploy source into Main or another production component until the applicable AGPL source-offer and network-copyleft obligations have been reviewed and accepted. Preserve notices and source provenance in any permitted evaluation use.
+This repository is AGPL-3.0. Review the license and obligations before any source reuse, linking, bundling, distribution or deployment. Until approved, consume only documented research findings and independently implemented compatible behavior.
