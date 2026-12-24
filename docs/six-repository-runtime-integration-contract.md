@@ -1,3 +1,5 @@
+> **HISTORICAL / SUPERSEDED — NOT THE CURRENT TESTAGRAM DEPLOYMENT OR INTEGRATION CONTRACT.** This document describes an earlier Backend/Data Centre multi-service architecture. The current architecture is the ten-node fusion mesh (nine core repositories plus supporting Data Centre); Main (`Trendyzima/blogger-and-GitHub-`) is the sole product runtime, identity/authorization authority and production deployment owner. The Algorithm repository is research/offline evaluation only. Do not use the legacy service topology, endpoints, credentials, PostgreSQL assumptions or VPS deployment instructions for current Testagram operations. Use [`TESTAGRAM_INTEGRATION.md`](../TESTAGRAM_INTEGRATION.md) and Main's [`REPOSITORY_FUSION_MESH.md`](https://github.com/Trendyzima/blogger-and-GitHub-/blob/main/docs/REPOSITORY_FUSION_MESH.md).
+
 # Testagram seven-organ integration contract
 
 Status: implementation and staging contract; not production cutover authorization.
