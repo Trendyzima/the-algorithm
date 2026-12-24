@@ -7,7 +7,7 @@ The ranking research and deterministic evaluation component. It provides isolate
 **Boundary:** It is not an independently deployed ranking service. Review the repository's AGPL-3.0 obligations before copying or linking code into Main; integration is research/offline evaluation until licensing review approves more.
 
 
-## Testagram's current nine-repository architecture (owner-approved)
+## Testagram's current ten-node fusion mesh (nine core repositories plus one supporting Data Centre node)
 
 This current contract supersedes older README references to six, seven or eight repositories and any conflicting historical deployment topology.
 
