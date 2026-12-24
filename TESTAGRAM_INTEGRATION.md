@@ -1,8 +1,8 @@
-# Testagram nine-repository integration boundary
+# Testagram ten-node fusion integration boundary
 
 This repository contributes ranking research, deterministic scoring experiments and offline feed-quality evaluation. It is not a separately deployed production service, public ranker API, database or runtime.
 
-## Nine integrated repositories
+## Ten integration nodes (nine core repositories plus one supporting node)
 
 1. **Main — `Trendyzima/blogger-and-GitHub-`:** sole production webapp and runtime; owns candidate retrieval, identity, authorization, blocks/mutes, privacy, moderation, deletion, pagination, final feed policy and ranking execution.
 2. **Flutter — `Trendyzima/testagram-flutter-client-`:** native Android client; consumes Main APIs.
@@ -13,6 +13,7 @@ This repository contributes ranking research, deterministic scoring experiments 
 7. **Algorithm — this repository:** ranking research and deterministic/offline evaluation only; no standalone production ranker.
 8. **Community Notes — `Trendyzima/communitynotes`:** contextual-note methodology and scoring research; Main owns product records and authorization.
 9. **Supporting video worker — `Trendyzima/Testagram-backend-`:** optional bounded Blogger video-feed metadata ingestion/injection and staging only. It is not a general backend, ranking service, identity authority or media origin.
+10. **Data Centre — `Trendyzima/Testagram-data-centre-`:** supporting data-lifecycle, migration, retention, deletion, recovery, privacy and resource-boundary conformance; no production runtime or data authority.
 
 ## Runtime and data ownership
 
@@ -30,6 +31,6 @@ Ranking output must be a subset of submitted candidate IDs, unique, bounded, fin
 
 ## Cross-repository media boundary
 
-Each member publishes through their own connected Blogger blog. Blogger remains the durable binary media origin. The optional ninth-repository VPS worker handles only short-lived metadata manifests, downloads zero video bytes and has a maximum four-hour scratch TTL. It is not part of ranking execution and must not become a general backend.
+Each member publishes through their own connected Blogger blog. Blogger remains the durable binary media origin. The optional video-staging worker handles only short-lived metadata manifests, downloads zero video bytes and has a maximum four-hour scratch TTL. It is not part of ranking execution and must not become a general backend.
 
 A green Algorithm repository build proves only local research and evaluation checks; it does not establish production feed acceptance. End-to-end acceptance belongs to Main's API, product authorization and release gates.
