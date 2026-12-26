@@ -21,33 +21,31 @@ This current contract supersedes older README references to six, seven or eight 
 | cdn- | Media-origin compatibility, HTTP range, cache and playback conformance tests | Compatibility tooling; no canonical media store |
 | the-algorithm | Deterministic ranking logic, research and offline evaluation | No independent public ranking runtime |
 | communitynotes | Community context/notes methodology, scoring research and offline evaluation | Main owns notes and moderation state |
-| Testagram-backend- | Isolated temporary InstaBox video-discovery/validation worker and reusable ingestion logic | Optional bounded worker; not a second product backend |
+| Testagram-data-centre- | Data-lifecycle, retention, expiry, deletion, recovery, privacy and resource-boundary conformance | Supporting conformance only; no runtime or data-plane authority |
+| Testagram-backend- | Optional bounded Blogger video-feed metadata ingestion/staging worker | Metadata-only, four-hour scratch TTL; no general backend or media bytes |
 
-### Unified video ingestion and delivery
+### Video candidate ranking boundary
 
-The temporary InstaBox worker scans only public `blogspot.com` Atom feeds; custom-domain Blogger blogs remain supported through Main's normal synchronization path.
+Main owns all feed discovery, identity, authorization, Blogger synchronization, D1 metadata and public feed execution. The optional bounded metadata worker belongs to Testagram-backend-, not this repository. This repository receives only candidate IDs and privacy-minimized ranking features after Main has authorized the candidate set.
 
-1. Main is authoritative for member identity, Google/Blogger grants, connected blog IDs, ownership, public visibility, the durable D1 video catalogue, feed APIs and deployment.
-2. Main authorizes and schedules bounded jobs for the optional InstaBox worker in Testagram-backend-. The worker fetches public Blogger post metadata only and returns untrusted candidates for Main to revalidate; Actions Rank performs CI and offline evaluation, not production ingestion.
-3. Worker results use a versioned Testagram API contract. Main independently revalidates the member/blog/post relationship, visibility, canonical source and idempotency before upserting metadata.
-4. Blogger remains the canonical binary host for public Blogger videos. D1 stores durable metadata and stable pagination keys, not video bytes. No temporary worker URL may enter a public feed.
-5. The webapp and Flutter consume Main's public video/feed APIs. CDN and Flutter tests verify byte-range playback, seeking, buffering and Blogger's native video.g player.
-6. Federation carries eligible public activity references without copying media. Ranking can reorder only Main-authorized candidate IDs. Community Notes adds separately attributed context and never silently edits source posts.
-7. When InstaBox is idle or unavailable, previously indexed feed entries remain available. New discovery waits for the next successful run. Playback still depends on the canonical Blogger source being reachable.
+1. Main verifies member identity, blog ownership, visibility, blocks, moderation and publication state before candidate selection.
+2. This repository may compute deterministic scores or return no ranking result. It must not fetch Blogger feeds, ingest media, store member records, create candidate IDs or make access decisions.
+3. Main validates every returned candidate ID against its authorized input set and reapplies privacy/visibility checks after ranking.
+4. Blogger remains the canonical binary host for member-owned public media. D1 stores metadata only; no algorithm output can create or alter a media origin.
+5. CDN and Flutter validate playback and feed presentation through Main-owned public APIs.
+6. Federation and Community Notes consume only Main-authorized activity/post references. Neither ranking nor this repository may widen audience or visibility.
 
-### InstaBox resource and lifecycle policy
+### Research execution boundary
 
-- Run only a dedicated video-ingestion workload, not the retired general-purpose Go API/PostgreSQL/MinIO stack.
-- Wake only for real bounded jobs; no artificial keepalive probes or endless resume loops.
-- Enforce job deadlines, concurrency limits, download byte caps, CPU/memory limits, disk watermarks, per-job scratch directories, log rotation and cleanup on success, failure, timeout and restart.
-- Persist checkpoints and accepted metadata outside the worker before deleting scratch data. Never delete persistent databases, volumes or user media during cleanup.
-- Allow provider auto-pause after each bounded batch. The orchestration runs hourly so even the default 30-minute idle policy can suspend the machine between jobs; it never wakes an operator-stopped machine. Disposable-machine deletion is allowed only after proving no durable state is stored on that machine.
-- Keep secrets in approved GitHub Actions/Worker secret stores. Never put InstaBox credentials, Google grants or service tokens in client code, logs or committed files.
-- Existing authentication, member-owned Blogger ownership and canonical production domains remain unchanged.
+- Run reproducible offline evaluation on synthetic or explicitly public, privacy-minimized fixtures.
+- Keep production credentials, member OAuth grants, private posts, private embeddings and raw user content out of this repository and its CI.
+- Do not deploy a ranking API, persistent service, VPS worker, database or feed-ingestion process from this repository.
+- The optional Backend worker owns its own strict metadata-only four-hour staging boundary; this repository has no worker lifecycle or hosting responsibility.
+- Review AGPL-3.0 obligations before any source reuse, linking, bundling, distribution or deployment.
 
 ### Integration acceptance
 
-Prove duplicate-safe discovery; Main-side ownership and visibility enforcement; durable feed availability while InstaBox is stopped; stable pagination; transient-fetch recovery; cleanup after success and crash; resource-limit enforcement; Blogger-native playback and HTTP range behavior; and no authentication regression. A green repository build alone is not system acceptance.
+Prove deterministic ranking for identical inputs; bounded and validated output; ranking quality, diversity and fairness metrics; stable fallback when scoring times out or returns invalid output; no invented candidate IDs; no private-data leakage; and no change to Main-owned authorization, block, mute, moderation or pagination decisions. A green repository build alone is not live ranking acceptance.
 
 **This repository owns:** ranking research, deterministic scoring helpers, synthetic fixtures and offline evaluation. Main retrieves and authorizes candidates, applies product policy and performs final visibility checks. This repository must not become a separate public ranking service or database.
 
