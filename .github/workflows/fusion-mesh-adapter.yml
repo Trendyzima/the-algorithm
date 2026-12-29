@@ -22,6 +22,7 @@ permissions:
   contents: write
 
 jobs:
+  # Pin the reusable verifier to the canonical immutable Actions Rank commit.
   node:
     uses: Trendyzima/actions-rank/.github/workflows/reusable-fusion-check.yml@87996483c5d489eb17c1308ce62318f939f741b8
     with:
