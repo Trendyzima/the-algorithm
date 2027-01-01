@@ -32,10 +32,11 @@ jobs:
       event_payload: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload) || '{}' }}
       dispatch_action: ${{ github.event_name == 'repository_dispatch' && github.event.action || '' }}
 
+  # Keep both Main calls on the same verified immutable orchestrator commit.
   main-push-verification:
     if: github.event_name == 'pull_request'
     name: Call Main's reusable ten-node event orchestrator
-    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@b0d3194d6b6f16caf8bec00bf67c278f12df2006
+    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd
     with:
       producer: algorithm
       source_commit: ${{ github.event.pull_request.head.sha }}
@@ -45,7 +46,7 @@ jobs:
   main-push-event-verification:
     if: github.event_name == 'push'
     name: Call Main's reusable ten-node event orchestrator after a main push
-    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@b0d3194d6b6f16caf8bec00bf67c278f12df2006
+    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd
     with:
       producer: algorithm
       source_commit: ${{ github.sha }}
