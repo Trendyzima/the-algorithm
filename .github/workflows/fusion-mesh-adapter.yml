@@ -24,11 +24,11 @@ permissions:
 jobs:
   # Pin the reusable verifier to the canonical immutable Actions Rank commit.
   node:
-    uses: Trendyzima/actions-rank/.github/workflows/reusable-fusion-check.yml@68d0df9df6811b34bb85cac00b67c68a1da402a0
+    uses: Trendyzima/actions-rank/.github/workflows/reusable-fusion-check.yml@29e8b7fd1832996b630a112c437a592b4c241d38
     with:
       node_id: algorithm
       repository: Trendyzima/the-algorithm
-      orchestrator_ref: 68d0df9df6811b34bb85cac00b67c68a1da402a0
+      orchestrator_ref: 29e8b7fd1832996b630a112c437a592b4c241d38
       event_payload: ${{ github.event_name == 'repository_dispatch' && toJSON(github.event.client_payload) || '{}' }}
       dispatch_action: ${{ github.event_name == 'repository_dispatch' && github.event.action || '' }}
 
@@ -36,7 +36,7 @@ jobs:
   main-push-verification:
     if: github.event_name == 'pull_request'
     name: Call Main's reusable ten-node event orchestrator
-    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd
+    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@8623b9bca79fa84cc4266af3caefcbbe099ec414
     with:
       producer: algorithm
       source_commit: ${{ github.event.pull_request.head.sha }}
@@ -46,7 +46,7 @@ jobs:
   main-push-event-verification:
     if: github.event_name == 'push'
     name: Call Main's reusable ten-node event orchestrator after a main push
-    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@ddd361a2c7b5dd01d1e6b8de0ff0edcaed3188dd
+    uses: Trendyzima/blogger-and-GitHub-/.github/workflows/blueski-event-orchestrator.yml@8623b9bca79fa84cc4266af3caefcbbe099ec414
     with:
       producer: algorithm
       source_commit: ${{ github.sha }}
